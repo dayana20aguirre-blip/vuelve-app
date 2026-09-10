@@ -224,6 +224,10 @@ input,select{font:inherit}
           <option value="veterinaria">Veterinaria</option>
           <option value="fisioterapia">Fisioterapia / Rehabilitacion</option>
           <option value="spa">Spa / Bienestar</option>
+          <option value="depilacion">Depilacion laser</option>
+          <option value="podologia">Podologia</option>
+          <option value="nutricion">Nutricion</option>
+          <option value="estetica">Medicina estetica</option>
           <option value="otro">Otro</option>
         </select>
       </div>
@@ -395,6 +399,34 @@ var RUBROS = {
     mensajes: {"Masaje":"ya toca tu masaje","Facial":"ya toca tu tratamiento facial","Corporal":"ya toca tu tratamiento corporal","Exfoliacion":"ya toca tu exfoliacion","Aromaterapia":"ya toca tu sesion de aromaterapia"},
     ciclo: 30, ticket: 120,
     color: {accent:"#7B4FA0",ink:"#5E3B7E",soft:"#F2ECF8",dark:"#A87ED4",darkInk:"#C4A8E4",darkSoft:"#2A1C38",fab:"rgba(123,79,160,.4)"}
+  },
+  depilacion: {
+    label: "Depilacion laser",
+    categorias: ["Axilas","Piernas","Media pierna","Bikini","Rostro","Espalda","Brazos","Otro"],
+    mensajes: {"Axilas":"ya toca tu sesion de axilas","Piernas":"ya toca tu sesion de piernas","Media pierna":"ya toca tu sesion de media pierna","Bikini":"ya toca tu sesion de bikini","Rostro":"ya toca tu sesion de rostro","Espalda":"ya toca tu sesion de espalda","Brazos":"ya toca tu sesion de brazos"},
+    ciclo: 35, ticket: 120,
+    color: {accent:"#4A45B8",ink:"#383394",soft:"#EAE9F7",dark:"#8A85E0",darkInk:"#ADA9EC",darkSoft:"#1E1C3A",fab:"rgba(74,69,184,.4)"}
+  },
+  podologia: {
+    label: "Podologia",
+    categorias: ["Quiropodia","Una encarnada","Hongos","Plantillas","Pie diabetico","Control","Otro"],
+    mensajes: {"Quiropodia":"ya toca tu quiropodia","Una encarnada":"ya toca revisar esa una","Hongos":"ya toca tu control de hongos","Plantillas":"ya toca revisar tus plantillas","Pie diabetico":"ya toca tu control de pie diabetico","Control":"ya toca tu control"},
+    ciclo: 45, ticket: 60,
+    color: {accent:"#8A5230",ink:"#6B3E23",soft:"#F6EDE7",dark:"#C08A62",darkInk:"#D6AC8C",darkSoft:"#2E1E14",fab:"rgba(138,82,48,.4)"}
+  },
+  nutricion: {
+    label: "Nutricion",
+    categorias: ["Control de peso","Plan alimenticio","Deportiva","Clinica","Medicion","Otro"],
+    mensajes: {"Control de peso":"ya toca tu control de peso","Plan alimenticio":"ya toca renovar tu plan","Deportiva":"ya toca tu control deportivo","Clinica":"ya toca tu control nutricional","Medicion":"ya toca tu medicion"},
+    ciclo: 21, ticket: 80,
+    color: {accent:"#5E8C2E",ink:"#476B22",soft:"#EDF4E5",dark:"#93C263",darkInk:"#B3D68E",darkSoft:"#1D2A12",fab:"rgba(94,140,46,.4)"}
+  },
+  estetica: {
+    label: "Medicina estetica",
+    categorias: ["Botox","Acido hialuronico","Peeling","Limpieza profunda","Mesoterapia","Laser facial","Control","Otro"],
+    mensajes: {"Botox":"ya toca tu retoque de botox","Acido hialuronico":"ya toca tu control de relleno","Peeling":"ya toca tu peeling","Limpieza profunda":"ya toca tu limpieza profunda","Mesoterapia":"ya toca tu sesion de mesoterapia","Laser facial":"ya toca tu sesion de laser","Control":"ya toca tu control"},
+    ciclo: 60, ticket: 350,
+    color: {accent:"#7A2E52",ink:"#5E223E",soft:"#F6E9EF",dark:"#B5638A",darkInk:"#CE8FAC",darkSoft:"#2C1420",fab:"rgba(122,46,82,.4)"}
   },
   otro: {
     label: "Otro",
