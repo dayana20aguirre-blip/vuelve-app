@@ -206,26 +206,26 @@ input,select{font:inherit}
       <p>Recupera los clientes que dejaron de volver</p>
 
       <div id="auth-login">
-        <h3>Inicia sesion</h3>
+        <h3>Inicia sesión</h3>
         <div class="field"><label>Email</label><input type="email" id="login-email" placeholder="tu@email.com"></div>
-        <div class="field"><label>Contrasena</label><input type="password" id="login-pass" placeholder="Tu contrasena"></div>
+        <div class="field"><label>Contraseña</label><input type="password" id="login-pass" placeholder="Tu contraseña"></div>
         <div class="error-msg" id="login-error"></div>
         <button class="btn" id="login-btn" type="button">Entrar</button>
-        <div class="auth-toggle">No tienes cuenta? <a id="show-register">Registrate</a></div>
-        <div class="auth-toggle" style="margin-top:9px">Solo quieres verla?
-          <select id="demo-rubro" aria-label="Rubro de la demostracion"></select>
-          <a id="ver-demo">Ver demostracion</a>
+        <div class="auth-toggle">¿No tienes cuenta? <a id="show-register">Regístrate</a></div>
+        <div class="auth-toggle" style="margin-top:9px">¿Solo quieres verla?
+          <select id="demo-rubro" aria-label="Rubro de la demostración"></select>
+          <a id="ver-demo">Ver demostración</a>
         </div>
       </div>
 
       <div id="auth-register" style="display:none">
         <h3>Crea tu cuenta</h3>
         <div class="field"><label>Email</label><input type="email" id="reg-email" placeholder="tu@email.com"></div>
-        <div class="field"><label>Contrasena</label><input type="password" id="reg-pass" placeholder="Minimo 6 caracteres"></div>
+        <div class="field"><label>Contraseña</label><input type="password" id="reg-pass" placeholder="Mínimo 6 caracteres"></div>
         <div class="error-msg" id="reg-error"></div>
         <div class="success-msg" id="reg-success"></div>
         <button class="btn" id="reg-btn" type="button">Crear cuenta</button>
-        <div class="auth-toggle">Ya tienes cuenta? <a id="show-login">Inicia sesion</a></div>
+        <div class="auth-toggle">¿Ya tienes cuenta? <a id="show-login">Inicia sesión</a></div>
       </div>
     </div>
   </div>
@@ -240,22 +240,22 @@ input,select{font:inherit}
       <p>Solo necesitas el nombre y tipo para empezar</p>
       <div class="field"><label>Tipo de negocio</label>
         <select id="setup-rubro">
-          <option value="salon">Salon de belleza</option>
-          <option value="barberia">Barberia</option>
+          <option value="salon">Salón de belleza</option>
+          <option value="barberia">Barbería</option>
           <option value="gym">Entrenamiento y clases</option>
-          <option value="dentista">Dentista / Odontologia</option>
+          <option value="dentista">Dentista / Odontología</option>
           <option value="veterinaria">Veterinaria</option>
-          <option value="fisioterapia">Fisioterapia / Rehabilitacion</option>
+          <option value="fisioterapia">Fisioterapia / Rehabilitación</option>
           <option value="spa">Spa / Bienestar</option>
-          <option value="depilacion">Depilacion laser</option>
-          <option value="podologia">Podologia</option>
-          <option value="nutricion">Nutricion</option>
-          <option value="estetica">Medicina estetica</option>
+          <option value="depilacion">Depilación láser</option>
+          <option value="podologia">Podología</option>
+          <option value="nutricion">Nutrición</option>
+          <option value="estetica">Medicina estética</option>
           <option value="otro">Otro</option>
         </select>
       </div>
-      <div class="field"><label>Nombre del negocio</label><input type="text" id="setup-nombre" placeholder="Ej: Salon Aura, Gym Power..."></div>
-      <div class="field"><label>Telefono (WhatsApp)</label><input type="tel" id="setup-tel" placeholder="+51 999 999 999"></div>
+      <div class="field"><label>Nombre del negocio</label><input type="text" id="setup-nombre" placeholder="Ej: Salón Aura, Gym Power..."></div>
+      <div class="field"><label>Teléfono (WhatsApp)</label><input type="tel" id="setup-tel" placeholder="+51 999 999 999"></div>
       <div class="error-msg" id="setup-error"></div>
       <button class="btn" id="setup-btn" type="button">Comenzar</button>
     </div>
@@ -267,7 +267,7 @@ input,select{font:inherit}
   <div class="topbar">
     <div>
       <div class="mark">Vuelve<i>.</i></div>
-      <div class="salon-name">Panel de administracion</div>
+      <div class="salon-name">Panel de administración</div>
     </div>
     <button class="logout-btn" id="admin-logout">Salir</button>
   </div>
@@ -291,7 +291,7 @@ input,select{font:inherit}
     <button class="logout-btn" id="back-admin" style="display:none">← Panel</button>
     <button class="logout-btn" id="logout-btn">Salir</button>
   </div>
-  <div id="demo-aviso" style="display:none">DEMOSTRACION · puedes tocar todo, no se guarda nada</div>
+  <div id="demo-aviso" style="display:none">DEMOSTRACIÓN · puedes tocar todo, no se guarda nada</div>
 
   <div class="appbar">
     <h2 id="app-title">Hoy</h2>
@@ -302,7 +302,7 @@ input,select{font:inherit}
     <button type="button" data-f="todas" aria-pressed="true">Todas</button>
     <button type="button" data-f="vencida" aria-pressed="false">Vencidas</button>
     <button type="button" data-f="porvencer" aria-pressed="false">Por vencer</button>
-    <button type="button" data-f="aldia" aria-pressed="false">Al dia</button>
+    <button type="button" data-f="aldia" aria-pressed="false">Al día</button>
     <button type="button" data-f="perdida" aria-pressed="false">Perdidas</button>
   </div>
 
@@ -338,14 +338,14 @@ input,select{font:inherit}
   <div class="modal">
     <h3>Nuevo cliente</h3>
     <div class="field"><label>Nombre completo</label><input type="text" id="add-nombre"></div>
-    <div class="field"><label>Telefono</label><input type="tel" id="add-tel"></div>
-    <div class="field"><label>Servicio principal</label><input type="text" id="add-servicio" placeholder="Ej: Corte, Consulta, Sesion..."></div>
-    <div class="field"><label>Categoria</label>
+    <div class="field"><label>Teléfono</label><input type="tel" id="add-tel"></div>
+    <div class="field"><label>Servicio principal</label><input type="text" id="add-servicio" placeholder="Ej: Corte, Consulta, Sesión..."></div>
+    <div class="field"><label>Categoría</label>
       <select id="add-grupo"></select>
     </div>
-    <div class="field"><label>Vuelve cada (dias)</label><input type="number" id="add-ciclo" value="21"></div>
+    <div class="field"><label>Vuelve cada (días)</label><input type="number" id="add-ciclo" value="21"></div>
     <div class="field"><label>Ticket promedio (S/)</label><input type="number" id="add-ticket" value="70"></div>
-    <div class="field"><label>Ultima visita</label><input type="date" id="add-ultima"></div>
+    <div class="field"><label>Última visita</label><input type="date" id="add-ultima"></div>
     <div class="error-msg" id="add-error"></div>
     <button class="btn" id="add-save" type="button">Guardar cliente</button>
     <button class="btn ghost" id="add-cancel" type="button">Cancelar</button>
@@ -377,14 +377,14 @@ var sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 var RUBROS = {
   salon: {
-    label: "Salon de belleza",
-    categorias: ["Unas","Pestanas","Cejas","Color","Cabello","Facial","Pedicure","Depilacion","Otro"],
-    mensajes: {"Unas":"ya te toca retoque de unas","Pestanas":"tus pestanas ya piden retoque","Cejas":"ya toca retocar tus cejas","Color":"ya se te debe estar viendo la raiz","Cabello":"ya toca renovar tu tratamiento","Pedicure":"ya toca tu pedicure","Facial":"ya toca tu limpieza facial","Depilacion":"ya toca tu depilacion"},
+    label: "Salón de belleza",
+    categorias: ["Uñas","Pestañas","Cejas","Color","Cabello","Facial","Pedicure","Depilación","Otro"],
+    mensajes: {"Uñas":"ya te toca retoque de uñas","Pestañas":"tus pestañas ya piden retoque","Cejas":"ya toca retocar tus cejas","Color":"ya se te debe estar viendo la raíz","Cabello":"ya toca renovar tu tratamiento","Pedicure":"ya toca tu pedicure","Facial":"ya toca tu limpieza facial","Depilación":"ya toca tu depilación"},
     ciclo: 21, ticket: 70,
     color: {accent:"#B4306A",ink:"#8E2453",soft:"#FBEDF3",dark:"#E86FA0",darkInk:"#F09BBE",darkSoft:"#3A1F2C",fab:"rgba(180,48,106,.4)"}
   },
   barberia: {
-    label: "Barberia",
+    label: "Barbería",
     categorias: ["Corte","Barba","Corte + Barba","Color","Cejas","Facial","Otro"],
     mensajes: {"Corte":"ya te toca tu corte","Barba":"ya toca arreglar la barba","Corte + Barba":"ya te toca corte y barba","Color":"ya toca retocar el color","Cejas":"ya toca retocar tus cejas","Facial":"ya toca tu limpieza facial"},
     ciclo: 21, ticket: 40,
@@ -392,64 +392,64 @@ var RUBROS = {
   },
   gym: {
     label: "Entrenamiento y clases",
-    categorias: ["Musculacion","Funcional","CrossFit","Yoga","Pilates","Cardio","Personal","Otro"],
-    mensajes: {"Musculacion":"ya toca volver a entrenar","Funcional":"ya toca tu sesion funcional","CrossFit":"ya toca tu WOD","Yoga":"ya toca tu clase de yoga","Pilates":"ya toca tu sesion de pilates","Cardio":"ya toca tu sesion de cardio","Personal":"ya toca tu entrenamiento personal"},
+    categorias: ["Musculación","Funcional","CrossFit","Yoga","Pilates","Cardio","Personal","Otro"],
+    mensajes: {"Musculación":"ya toca volver a entrenar","Funcional":"ya toca tu sesión funcional","CrossFit":"ya toca tu WOD","Yoga":"ya toca tu clase de yoga","Pilates":"ya toca tu sesión de pilates","Cardio":"ya toca tu sesión de cardio","Personal":"ya toca tu entrenamiento personal"},
     ciclo: 3, ticket: 150,
     color: {accent:"#C0392B",ink:"#962D22",soft:"#FCEAE8",dark:"#E86050",darkInk:"#F0908A",darkSoft:"#3A1A16",fab:"rgba(192,57,43,.4)"}
   },
   dentista: {
-    label: "Dentista / Odontologia",
-    categorias: ["Limpieza","Ortodoncia","Blanqueamiento","Endodoncia","Control","Curacion","Otro"],
-    mensajes: {"Limpieza":"ya toca tu limpieza dental","Ortodoncia":"ya toca tu control de ortodoncia","Blanqueamiento":"ya toca tu sesion de blanqueamiento","Control":"ya toca tu control dental","Curacion":"ya toca tu cita dental"},
+    label: "Dentista / Odontología",
+    categorias: ["Limpieza","Ortodoncia","Blanqueamiento","Endodoncia","Control","Curación","Otro"],
+    mensajes: {"Limpieza":"ya toca tu limpieza dental","Ortodoncia":"ya toca tu control de ortodoncia","Blanqueamiento":"ya toca tu sesión de blanqueamiento","Control":"ya toca tu control dental","Curación":"ya toca tu cita dental"},
     ciclo: 180, ticket: 150,
     color: {accent:"#0E8A7E",ink:"#0A6E64",soft:"#E4F5F3",dark:"#3BBFB2",darkInk:"#6DD8CE",darkSoft:"#0F2E2B",fab:"rgba(14,138,126,.4)"}
   },
   veterinaria: {
     label: "Veterinaria",
-    categorias: ["Consulta","Vacuna","Bano","Desparasitacion","Cirugia","Control","Otro"],
-    mensajes: {"Consulta":"ya toca la consulta de tu mascota","Vacuna":"ya toca la vacuna de tu mascota","Bano":"ya toca el bano de tu mascota","Desparasitacion":"ya toca desparasitar a tu mascota","Control":"ya toca el control de tu mascota"},
+    categorias: ["Consulta","Vacuna","Baño","Desparasitación","Cirugía","Control","Otro"],
+    mensajes: {"Consulta":"ya toca la consulta de tu mascota","Vacuna":"ya toca la vacuna de tu mascota","Baño":"ya toca el baño de tu mascota","Desparasitación":"ya toca desparasitar a tu mascota","Control":"ya toca el control de tu mascota"},
     ciclo: 30, ticket: 80,
     color: {accent:"#2E7D32",ink:"#1B5E20",soft:"#E8F5E9",dark:"#66BB6A",darkInk:"#90D094",darkSoft:"#1A331B",fab:"rgba(46,125,50,.4)"}
   },
   fisioterapia: {
-    label: "Fisioterapia / Rehabilitacion",
-    categorias: ["Rehabilitacion","Masaje","Electroterapia","Evaluacion","Deportiva","Otro"],
-    mensajes: {"Rehabilitacion":"ya toca tu sesion de rehabilitacion","Masaje":"ya toca tu sesion de masaje","Electroterapia":"ya toca tu sesion de electroterapia","Evaluacion":"ya toca tu evaluacion","Deportiva":"ya toca tu sesion de fisioterapia deportiva"},
+    label: "Fisioterapia / Rehabilitación",
+    categorias: ["Rehabilitación","Masaje","Electroterapia","Evaluación","Deportiva","Otro"],
+    mensajes: {"Rehabilitación":"ya toca tu sesión de rehabilitación","Masaje":"ya toca tu sesión de masaje","Electroterapia":"ya toca tu sesión de electroterapia","Evaluación":"ya toca tu evaluación","Deportiva":"ya toca tu sesión de fisioterapia deportiva"},
     ciclo: 7, ticket: 80,
     color: {accent:"#2872A4",ink:"#1C5A84",soft:"#E3F0F9",dark:"#5BA0D0",darkInk:"#8AC0E4",darkSoft:"#152A3A",fab:"rgba(40,114,164,.4)"}
   },
   spa: {
     label: "Spa / Bienestar",
-    categorias: ["Masaje","Facial","Corporal","Exfoliacion","Aromaterapia","Otro"],
-    mensajes: {"Masaje":"ya toca tu masaje","Facial":"ya toca tu tratamiento facial","Corporal":"ya toca tu tratamiento corporal","Exfoliacion":"ya toca tu exfoliacion","Aromaterapia":"ya toca tu sesion de aromaterapia"},
+    categorias: ["Masaje","Facial","Corporal","Exfoliación","Aromaterapia","Otro"],
+    mensajes: {"Masaje":"ya toca tu masaje","Facial":"ya toca tu tratamiento facial","Corporal":"ya toca tu tratamiento corporal","Exfoliación":"ya toca tu exfoliación","Aromaterapia":"ya toca tu sesión de aromaterapia"},
     ciclo: 30, ticket: 120,
     color: {accent:"#7B4FA0",ink:"#5E3B7E",soft:"#F2ECF8",dark:"#A87ED4",darkInk:"#C4A8E4",darkSoft:"#2A1C38",fab:"rgba(123,79,160,.4)"}
   },
   depilacion: {
-    label: "Depilacion laser",
+    label: "Depilación láser",
     categorias: ["Axilas","Piernas","Media pierna","Bikini","Rostro","Espalda","Brazos","Otro"],
-    mensajes: {"Axilas":"ya toca tu sesion de axilas","Piernas":"ya toca tu sesion de piernas","Media pierna":"ya toca tu sesion de media pierna","Bikini":"ya toca tu sesion de bikini","Rostro":"ya toca tu sesion de rostro","Espalda":"ya toca tu sesion de espalda","Brazos":"ya toca tu sesion de brazos"},
+    mensajes: {"Axilas":"ya toca tu sesión de axilas","Piernas":"ya toca tu sesión de piernas","Media pierna":"ya toca tu sesión de media pierna","Bikini":"ya toca tu sesión de bikini","Rostro":"ya toca tu sesión de rostro","Espalda":"ya toca tu sesión de espalda","Brazos":"ya toca tu sesión de brazos"},
     ciclo: 35, ticket: 120,
     color: {accent:"#4A45B8",ink:"#383394",soft:"#EAE9F7",dark:"#8A85E0",darkInk:"#ADA9EC",darkSoft:"#1E1C3A",fab:"rgba(74,69,184,.4)"}
   },
   podologia: {
-    label: "Podologia",
-    categorias: ["Quiropodia","Una encarnada","Hongos","Plantillas","Pie diabetico","Control","Otro"],
-    mensajes: {"Quiropodia":"ya toca tu quiropodia","Una encarnada":"ya toca revisar esa una","Hongos":"ya toca tu control de hongos","Plantillas":"ya toca revisar tus plantillas","Pie diabetico":"ya toca tu control de pie diabetico","Control":"ya toca tu control"},
+    label: "Podología",
+    categorias: ["Quiropodia","Uña encarnada","Hongos","Plantillas","Pie diabético","Control","Otro"],
+    mensajes: {"Quiropodia":"ya toca tu quiropodia","Uña encarnada":"ya toca revisar esa uña","Hongos":"ya toca tu control de hongos","Plantillas":"ya toca revisar tus plantillas","Pie diabético":"ya toca tu control de pie diabético","Control":"ya toca tu control"},
     ciclo: 45, ticket: 60,
     color: {accent:"#8A5230",ink:"#6B3E23",soft:"#F6EDE7",dark:"#C08A62",darkInk:"#D6AC8C",darkSoft:"#2E1E14",fab:"rgba(138,82,48,.4)"}
   },
   nutricion: {
-    label: "Nutricion",
-    categorias: ["Control de peso","Plan alimenticio","Deportiva","Clinica","Medicion","Otro"],
-    mensajes: {"Control de peso":"ya toca tu control de peso","Plan alimenticio":"ya toca renovar tu plan","Deportiva":"ya toca tu control deportivo","Clinica":"ya toca tu control nutricional","Medicion":"ya toca tu medicion"},
+    label: "Nutrición",
+    categorias: ["Control de peso","Plan alimenticio","Deportiva","Clínica","Medición","Otro"],
+    mensajes: {"Control de peso":"ya toca tu control de peso","Plan alimenticio":"ya toca renovar tu plan","Deportiva":"ya toca tu control deportivo","Clínica":"ya toca tu control nutricional","Medición":"ya toca tu medición"},
     ciclo: 21, ticket: 80,
     color: {accent:"#5E8C2E",ink:"#476B22",soft:"#EDF4E5",dark:"#93C263",darkInk:"#B3D68E",darkSoft:"#1D2A12",fab:"rgba(94,140,46,.4)"}
   },
   estetica: {
-    label: "Medicina estetica",
-    categorias: ["Botox","Acido hialuronico","Peeling","Limpieza profunda","Mesoterapia","Laser facial","Control","Otro"],
-    mensajes: {"Botox":"ya toca tu retoque de botox","Acido hialuronico":"ya toca tu control de relleno","Peeling":"ya toca tu peeling","Limpieza profunda":"ya toca tu limpieza profunda","Mesoterapia":"ya toca tu sesion de mesoterapia","Laser facial":"ya toca tu sesion de laser","Control":"ya toca tu control"},
+    label: "Medicina estética",
+    categorias: ["Botox","Ácido hialurónico","Peeling","Limpieza profunda","Mesoterapia","Láser facial","Control","Otro"],
+    mensajes: {"Botox":"ya toca tu retoque de botox","Ácido hialurónico":"ya toca tu control de relleno","Peeling":"ya toca tu peeling","Limpieza profunda":"ya toca tu limpieza profunda","Mesoterapia":"ya toca tu sesión de mesoterapia","Láser facial":"ya toca tu sesión de láser","Control":"ya toca tu control"},
     ciclo: 60, ticket: 350,
     color: {accent:"#7A2E52",ink:"#5E223E",soft:"#F6E9EF",dark:"#B5638A",darkInk:"#CE8FAC",darkSoft:"#2C1420",fab:"rgba(122,46,82,.4)"}
   },
@@ -502,7 +502,7 @@ document.getElementById("show-login").addEventListener("click", function(){
 document.getElementById("login-btn").addEventListener("click", async function(){
   var email = document.getElementById("login-email").value.trim();
   var pass = document.getElementById("login-pass").value;
-  if(!email || !pass) return showError("login-error", "Completa email y contrasena");
+  if(!email || !pass) return showError("login-error", "Completa el correo y la contraseña");
   this.disabled = true; this.textContent = "Entrando...";
   var res = await sb.auth.signInWithPassword({email: email, password: pass});
   this.disabled = false; this.textContent = "Entrar";
@@ -513,14 +513,14 @@ document.getElementById("login-btn").addEventListener("click", async function(){
 document.getElementById("reg-btn").addEventListener("click", async function(){
   var email = document.getElementById("reg-email").value.trim();
   var pass = document.getElementById("reg-pass").value;
-  if(!email || !pass) return showError("reg-error", "Completa email y contrasena");
-  if(pass.length < 6) return showError("reg-error", "La contrasena debe tener al menos 6 caracteres");
+  if(!email || !pass) return showError("reg-error", "Completa el correo y la contraseña");
+  if(pass.length < 6) return showError("reg-error", "La contraseña debe tener al menos 6 caracteres");
   this.disabled = true; this.textContent = "Creando...";
   var res = await sb.auth.signUp({email: email, password: pass});
   this.disabled = false; this.textContent = "Crear cuenta";
   if(res.error) return showError("reg-error", res.error.message);
   if(res.data.user && !res.data.session){
-    showSuccess("reg-success", "Cuenta creada. Revisa tu email para confirmar y luego inicia sesion.");
+    showSuccess("reg-success", "Cuenta creada. Revisa tu correo para confirmarla y luego inicia sesión.");
   } else {
     iniciarApp();
   }
@@ -603,14 +603,14 @@ async function iniciarApp(){
 /* ── demostracion ───────────────────────────────────────
    Arma un negocio de mentira con el vocabulario del rubro que se elija,
    para poder ensenar la app sin crear cuenta ni tocar la base de datos. */
-var NOMBRES_DEMO = ["Rosa Quispe","Andres Gaitan","Milagros Chavez","Diego Salazar",
-                    "Jazmin Huaman","Carlos Mendoza","Patricia Rios","Luis Vargas"];
+var NOMBRES_DEMO = ["Rosa Quispe","Andrés Gaitán","Milagros Chávez","Diego Salazar",
+                    "Jazmín Huamán","Carlos Mendoza","Patricia Ríos","Luis Vargas"];
 var NEGOCIOS_DEMO = {
-  salon:"Salon Aura", barberia:"Barberia El Norte", gym:"Gimnasio Power",
-  dentista:"Clinica Dental Sonrisa", veterinaria:"Veterinaria Patitas",
+  salon:"Salón Aura", barberia:"Barbería El Norte", gym:"Gimnasio Power",
+  dentista:"Clínica Dental Sonrisa", veterinaria:"Veterinaria Patitas",
   fisioterapia:"Centro de Fisioterapia Mover", spa:"Spa Agua Viva",
-  depilacion:"Laser Studio", podologia:"Podologia Paso Firme",
-  nutricion:"Nutricion Equilibrio", estetica:"Estetica Renova", otro:"Mi negocio"
+  depilacion:"Láser Studio", podologia:"Podología Paso Firme",
+  nutricion:"Nutrición Equilibrio", estetica:"Estética Renova", otro:"Mi negocio"
 };
 /* Cada cliente se coloca respecto al ciclo del rubro, para que al abrir
    se vean los cuatro estados: perdida, vencida, por vencer y al dia. */
@@ -782,6 +782,8 @@ async function cargarClientas(){
 }
 
 // ===== RENDER =====
+/* "1 día" y no "1 días": se ve en la app y en el mensaje al cliente. */
+function dd(n){ return n + (Math.abs(n)===1 ? " día" : " días"); }
 function atraso(c){ return c.dias - c.ciclo; }
 function estado(c){
   if(c.dias === 0 && !c.s) return "aldia";
@@ -791,7 +793,7 @@ function estado(c){
   if(a >= -4) return "porvencer";
   return "aldia";
 }
-var ETIQUETA = {vencida:"Vencida",porvencer:"Por vencer",aldia:"Al dia",perdida:"Perdida",escrita:"Escrita hoy"};
+var ETIQUETA = {vencida:"Vencida",porvencer:"Por vencer",aldia:"Al día",perdida:"Perdida",escrita:"Escrita hoy"};
 function prioridad(c){ return c.t * (1 - Math.min(atraso(c),60)/60); }
 function soles(n){ return "S/ " + n.toLocaleString("es-PE"); }
 function chipHTML(e){ return '<span class="chip '+e+'">'+ETIQUETA[e]+'</span>'; }
@@ -804,8 +806,8 @@ function mensaje(c){
   var por = (r.mensajes && r.mensajes[c.g]) || "ya te toca tu cita";
   var nom = c.n.split(" ")[0];
   return "Hola " + nom + ", te saluda " + negocio + "\n\n" +
-         "Tu ultima visita fue hace " + c.dias + " dias (" + c.s.toLowerCase() + ") y " + por + ".\n\n" +
-         "Tengo espacio esta semana. Cual horario te queda mejor?";
+         "Tu última visita fue hace " + dd(c.dias) + " (" + c.s.toLowerCase() + ") y " + por + ".\n\n" +
+         "Tengo espacio esta semana. ¿Qué horario te queda mejor?";
 }
 
 function renderAll(){
@@ -830,7 +832,7 @@ function renderHoy(){
     var card = el(
       '<article class="card stripe">'+
         '<div class="row-head"><div><div class="name">'+esc(c.n)+'</div><div class="svc">'+esc(c.s)+'</div></div><div class="amt">'+soles(c.t)+'</div></div>'+
-        '<div class="meta">'+chipHTML("vencida")+'<span class="mono">'+atraso(c)+' dias de atraso</span><span>hace '+c.dias+'</span></div>'+
+        '<div class="meta">'+chipHTML("vencida")+'<span class="mono">'+dd(atraso(c))+' de atraso</span><span>hace '+c.dias+'</span></div>'+
         '<button class="btn sm" type="button"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.3A10 10 0 1 0 12 2z"/></svg> Escribir por WhatsApp</button>'+
       '</article>'
     );
@@ -868,9 +870,9 @@ function renderClientas(){
     if(abierta === c.id){
       detalle =
         '<div class="meta" style="flex-direction:column;align-items:flex-start;gap:3px;border-top:1px solid var(--line-soft);padding-top:9px">'+
-          '<span>Vuelve cada <b class="mono">'+c.ciclo+'</b> dias | ticket '+soles(c.t)+'</span>'+
-          '<span>Ultima visita hace <b class="mono">'+c.dias+'</b> dias</span>'+
-          '<span>'+(falta>0?'Le toca en <b class="mono">'+falta+'</b> dias':'Debio volver hace <b class="mono">'+(-falta)+'</b> dias')+'</span>'+
+          '<span>Vuelve cada <b class="mono">'+c.ciclo+'</b> '+(c.ciclo===1?'día':'días')+' | ticket '+soles(c.t)+'</span>'+
+          '<span>Última visita hace <b class="mono">'+c.dias+'</b> '+(c.dias===1?'día':'días')+'</span>'+
+          '<span>'+(falta>0?'Le toca en <b class="mono">'+falta+'</b> '+(falta===1?'día':'días'):'Debió volver hace <b class="mono">'+(-falta)+'</b> '+((-falta)===1?'día':'días'))+'</span>'+
         '</div>'+
         '<button class="btn ghost sm" type="button" data-reg="1">Registrar visita de hoy</button>'+
         '<button class="btn danger sm" type="button" data-del="1" style="margin-top:4px">Eliminar cliente</button>';
@@ -878,7 +880,7 @@ function renderClientas(){
     var card = el(
       '<article class="card">'+
         '<div class="row-head"><div><div class="name">'+esc(c.n)+'</div><div class="svc">'+esc(c.s)+'</div></div>'+chipHTML(e)+'</div>'+
-        '<div class="meta"><span class="mono">'+(falta>0?"en "+falta+" dias":(-falta)+" dias de atraso")+'</span><span>cada '+c.ciclo+' dias</span></div>'+
+        '<div class="meta"><span class="mono">'+(falta>0?"en "+dd(falta):dd(-falta)+" de atraso")+'</span><span>cada '+dd(c.ciclo)+'</span></div>'+
         detalle+
       '</article>'
     );
@@ -929,7 +931,7 @@ function renderResumen(){
   }).join("");
 
   v.appendChild(el('<div class="stat hi"><div class="k">En riesgo</div><div class="v">'+soles(enRiesgo)+'</div><div class="n">'+venc.length+' clientes que ya debieron volver</div></div>'));
-  v.appendChild(el('<div class="duo"><div class="stat"><div class="k">Total clientes</div><div class="v" style="font-size:24px">'+DATA.length+'</div><div class="n">Registrados en tu negocio</div></div><div class="stat"><div class="k">Ya perdidos</div><div class="v" style="font-size:24px">'+soles(perdido)+'</div><div class="n">'+perd.length+' con mas de 45 dias</div></div></div>'));
+  v.appendChild(el('<div class="duo"><div class="stat"><div class="k">Total clientes</div><div class="v" style="font-size:24px">'+DATA.length+'</div><div class="n">Registrados en tu negocio</div></div><div class="stat"><div class="k">Ya perdidos</div><div class="v" style="font-size:24px">'+soles(perdido)+'</div><div class="n">'+perd.length+' con más de 45 días</div></div></div>'));
   if(barras){
     v.appendChild(el('<div class="stat"><div class="k">Por donde se fuga</div><div class="bars">'+barras+'</div></div>'));
   }
