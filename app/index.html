@@ -247,7 +247,6 @@ input,select{font:inherit}
           <option value="dentista">Dentista / Odontología</option>
           <option value="veterinaria">Veterinaria</option>
           <option value="fisioterapia">Fisioterapia / Rehabilitación</option>
-          <option value="spa">Spa / Bienestar</option>
           <option value="depilacion">Depilación láser</option>
           <option value="podologia">Podología</option>
           <option value="nutricion">Nutrición</option>
@@ -403,10 +402,40 @@ var RUBROS = {
   },
   nails: {
     label: "Spa de uñas / Nail bar",
-    categorias: ["Semipermanente","Acrílicas","Manicure","Pedicure","Baño de acrílico","Retiro","Nail art","Spa de pies","Otro"],
-    mensajes: {"Semipermanente":"ya toca retocar tu esmaltado","Acrílicas":"ya toca el relleno de tus acrílicas","Manicure":"ya toca tu manicure","Pedicure":"ya toca tu pedicure","Baño de acrílico":"ya toca retocar tu baño de acrílico","Retiro":"ya toca retirar el material","Nail art":"ya toca renovar tu diseño","Spa de pies":"ya toca tu spa de pies"},
-    ciclo: 21, ticket: 60,
-    color: {accent:"#D14D5F",ink:"#A63546",soft:"#FDECEE",dark:"#F08090",darkInk:"#F7A8B4",darkSoft:"#3B1C21",fab:"rgba(209,77,95,.4)"}
+    /* Catálogo heredado de Majho Salón: [servicio, cada cuántos días vuelve, precio]. */
+    grupos: [
+      ["Uñas", [
+        ["Uñas acrílicas",21,110],["Polygel",21,110],["Softgel",21,90],["Uñas rubber",21,90],
+        ["Semipermanente",15,70],["Baño de acrílico",21,80],["Manicure",15,35],["Pedicure",30,45]
+      ]],
+      ["Cejas y pestañas", [
+        ["Depilación de cejas",21,20],["Diseño de cejas",21,30],["Laminado de cejas",45,90],
+        ["Lifting de pestañas",45,90],["Extensiones de pestañas",21,130]
+      ]],
+      ["Cabello", [
+        ["Corte",60,45],["Color y retoque de raíz",45,150],["Mechas / balayage",90,250],
+        ["Tratamiento capilar",30,90],["Planchado / keratina",120,220],["Cepillado",15,40]
+      ]],
+      ["Rostro y más", [
+        ["Limpieza facial",30,90],["Depilación",30,50],["Maquillaje",0,120]
+      ]]
+    ],
+    mensajes: {
+      "Uñas acrílicas":"ya te toca retoque de uñas","Polygel":"ya te toca retoque de uñas",
+      "Softgel":"ya te toca retoque de uñas","Uñas rubber":"ya te toca retoque de uñas",
+      "Semipermanente":"tu esmaltado ya debe estar creciendo","Baño de acrílico":"ya te toca retoque",
+      "Manicure":"ya toca tu manicure","Pedicure":"ya toca tu pedicure",
+      "Depilación de cejas":"ya toca retocar tus cejas","Diseño de cejas":"ya toca retocar tus cejas",
+      "Laminado de cejas":"tu laminado ya está por bajar","Lifting de pestañas":"tu lifting ya está por caer",
+      "Extensiones de pestañas":"tus pestañas ya piden retoque",
+      "Corte":"ya toca refrescar tu corte","Color y retoque de raíz":"ya se te debe estar viendo la raíz",
+      "Mechas / balayage":"ya toca retocar tus mechas","Tratamiento capilar":"ya toca renovar tu tratamiento",
+      "Planchado / keratina":"ya toca renovar tu planchado","Cepillado":"¿te hago tu cepillado esta semana?",
+      "Limpieza facial":"ya toca tu limpieza facial","Depilación":"ya toca tu depilación",
+      "Maquillaje":"te escribo por si tienes algún evento"
+    },
+    ciclo: 21, ticket: 90,
+    color: {accent:"#D93B78",ink:"#AD2A5C",soft:"#FDEBF2",dark:"#F27CAB",darkInk:"#F7A4C4",darkSoft:"#3A1C28",fab:"rgba(217,59,120,.4)"}
   },
   barberia: {
     label: "Barbería",
@@ -442,13 +471,6 @@ var RUBROS = {
     mensajes: {"Rehabilitación":"ya toca tu sesión de rehabilitación","Masaje":"ya toca tu sesión de masaje","Electroterapia":"ya toca tu sesión de electroterapia","Evaluación":"ya toca tu evaluación","Deportiva":"ya toca tu sesión de fisioterapia deportiva"},
     ciclo: 7, ticket: 80,
     color: {accent:"#2872A4",ink:"#1C5A84",soft:"#E3F0F9",dark:"#5BA0D0",darkInk:"#8AC0E4",darkSoft:"#152A3A",fab:"rgba(40,114,164,.4)"}
-  },
-  spa: {
-    label: "Spa / Bienestar",
-    categorias: ["Masaje","Facial","Corporal","Exfoliación","Aromaterapia","Otro"],
-    mensajes: {"Masaje":"ya toca tu masaje","Facial":"ya toca tu tratamiento facial","Corporal":"ya toca tu tratamiento corporal","Exfoliación":"ya toca tu exfoliación","Aromaterapia":"ya toca tu sesión de aromaterapia"},
-    ciclo: 30, ticket: 120,
-    color: {accent:"#7B4FA0",ink:"#5E3B7E",soft:"#F2ECF8",dark:"#A87ED4",darkInk:"#C4A8E4",darkSoft:"#2A1C38",fab:"rgba(123,79,160,.4)"}
   },
   depilacion: {
     label: "Depilación láser",
@@ -486,6 +508,23 @@ var RUBROS = {
     color: {accent:"#5C6B7A",ink:"#44525F",soft:"#ECF0F3",dark:"#8A9BAC",darkInk:"#ADBDCC",darkSoft:"#1E262E",fab:"rgba(92,107,122,.4)"}
   }
 };
+
+/* Un rubro puede traer sus servicios agrupados, cada uno con su propio
+   ciclo y su precio. De ahi se arma la lista plana que usa el resto de la
+   app y el mapa que autocompleta el formulario al elegir el servicio. */
+Object.keys(RUBROS).forEach(function(k){
+  var r = RUBROS[k];
+  if(!r.grupos) return;
+  r.categorias = [];
+  r.servicios = {};
+  r.grupos.forEach(function(g){
+    g[1].forEach(function(it){
+      r.categorias.push(it[0]);
+      r.servicios[it[0]] = {c: it[1], t: it[2]};
+    });
+  });
+  r.categorias.push("Otro");
+});
 
 var ADMIN_EMAIL = "dayana20aguirre@gmail.com";
 var esAdmin = false;
@@ -593,17 +632,45 @@ function aplicarColores(){
 
 function cargarCategorias(){
   var sel = document.getElementById("add-grupo");
+  var r = rubroActual();
   sel.innerHTML = "";
-  rubroActual().categorias.forEach(function(cat){
-    var o = document.createElement("option");
-    o.value = cat; o.textContent = cat;
-    sel.appendChild(o);
-  });
-  var cicloDefault = rubroActual().ciclo || 21;
-  var ticketDefault = rubroActual().ticket || 50;
-  document.getElementById("add-ciclo").value = cicloDefault;
-  document.getElementById("add-ticket").value = ticketDefault;
+  if(r.grupos){
+    r.grupos.forEach(function(g){
+      var og = document.createElement("optgroup");
+      og.label = g[0];
+      g[1].forEach(function(it){
+        var o = document.createElement("option");
+        o.value = it[0]; o.textContent = it[0];
+        og.appendChild(o);
+      });
+      sel.appendChild(og);
+    });
+    var otro = document.createElement("option");
+    otro.value = "Otro"; otro.textContent = "Otro";
+    sel.appendChild(otro);
+  }else{
+    r.categorias.forEach(function(cat){
+      var o = document.createElement("option");
+      o.value = cat; o.textContent = cat;
+      sel.appendChild(o);
+    });
+  }
+  document.getElementById("add-ciclo").value = r.ciclo || 21;
+  document.getElementById("add-ticket").value = r.ticket || 50;
+  autoRellenar();
 }
+
+/* Al elegir el servicio, el ciclo y el precio se ponen solos.
+   Se pueden cambiar a mano: es una ayuda, no una imposicion. */
+function autoRellenar(){
+  var r = rubroActual();
+  if(!r.servicios) return;
+  var d = r.servicios[document.getElementById("add-grupo").value];
+  if(!d) return;
+  if(d.c) document.getElementById("add-ciclo").value = d.c;
+  if(d.t) document.getElementById("add-ticket").value = d.t;
+}
+document.getElementById("add-grupo").addEventListener("change", autoRellenar);
 
 // ===== INIT =====
 async function iniciarApp(){
@@ -633,7 +700,7 @@ var NOMBRES_DEMO = ["Rosa Quispe","Andrés Gaitán","Milagros Chávez","Diego Sa
 var NEGOCIOS_DEMO = {
   salon:"Salón Aura", nails:"Nail Spa Bella", barberia:"Barbería El Norte", gym:"Gimnasio Power",
   dentista:"Clínica Dental Sonrisa", veterinaria:"Veterinaria Patitas",
-  fisioterapia:"Centro de Fisioterapia Mover", spa:"Spa Agua Viva",
+  fisioterapia:"Centro de Fisioterapia Mover",
   depilacion:"Láser Studio", podologia:"Podología Paso Firme",
   nutricion:"Nutrición Equilibrio", estetica:"Estética Renova", otro:"Mi negocio"
 };
