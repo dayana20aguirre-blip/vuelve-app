@@ -73,6 +73,9 @@ input,select{font:inherit}
   background:var(--surface-2);color:var(--ink);font-size:15px;
 }
 .field input:focus,.field select:focus{border-color:var(--accent);outline:none}
+.tel-fila{display:flex;gap:8px}
+.tel-fila select{flex:0 0 118px}
+.tel-fila input{flex:1;min-width:0}
 .btn{
   display:flex;align-items:center;justify-content:center;gap:7px;
   width:100%;padding:12px;border-radius:12px;
@@ -255,7 +258,13 @@ input,select{font:inherit}
         </select>
       </div>
       <div class="field"><label>Nombre del negocio</label><input type="text" id="setup-nombre" placeholder="Ej: Salón Aura, Gym Power..."></div>
-      <div class="field"><label>Teléfono (WhatsApp)</label><input type="tel" id="setup-tel" placeholder="+51 999 999 999"></div>
+      <div class="field"><label>WhatsApp del negocio</label>
+        <div class="tel-fila">
+          <select id="setup-cod"></select>
+          <input type="tel" id="setup-tel" placeholder="999 999 999" inputmode="tel">
+        </div>
+        <p class="fine">Es por donde te escribo para todo lo de la app. Sin número no puedo contactarte.</p>
+      </div>
       <div class="error-msg" id="setup-error"></div>
       <button class="btn" id="setup-btn" type="button">Comenzar</button>
     </div>
@@ -358,7 +367,12 @@ input,select{font:inherit}
   <div class="modal">
     <h3>Ajustes del negocio</h3>
     <div class="field"><label>Nombre del negocio</label><input type="text" id="set-nombre"></div>
-    <div class="field"><label>Teléfono (WhatsApp)</label><input type="tel" id="set-tel" placeholder="+51 999 999 999"></div>
+    <div class="field"><label>WhatsApp del negocio</label>
+      <div class="tel-fila">
+        <select id="set-cod"></select>
+        <input type="tel" id="set-tel" placeholder="999 999 999" inputmode="tel">
+      </div>
+    </div>
     <div class="field"><label>Tipo de negocio</label>
       <select id="set-rubro"></select>
       <p class="fine">Cambia los servicios que puedes elegir, los mensajes y los colores. Los clientes que ya tienes conservan su servicio tal como lo escribiste.</p>
@@ -374,7 +388,7 @@ input,select{font:inherit}
   <div class="sheet">
     <h3>Mensaje para <span id="sheet-name"></span></h3>
     <div class="msg" id="sheet-msg"></div>
-    <p class="fine">Se abre WhatsApp con el mensaje ya escrito.</p>
+    <p class="fine" id="sheet-fine">Se abre WhatsApp con el mensaje ya escrito.</p>
     <a class="btn" id="sheet-send" target="_blank" style="text-decoration:none">
       <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.3A10 10 0 1 0 12 2z"/></svg>
       Abrir WhatsApp
@@ -596,12 +610,56 @@ document.getElementById("logout-btn").addEventListener("click", async function()
   show("scr-auth");
 });
 
+/* ── telefono de WhatsApp ───────────────────────────────
+   wa.me necesita el numero con codigo de pais y sin signos.
+   Si se guarda "999888777" a secas, el enlace de cobro no abre. */
+var PAISES_TEL = [["51","Perú +51"],["57","Colombia +57"],["52","México +52"],
+                  ["56","Chile +56"],["593","Ecuador +593"],["54","Argentina +54"],
+                  ["1","EE. UU. +1"],["34","España +34"]];
+
+function llenarCodigos(id){
+  var sel = document.getElementById(id);
+  if(!sel) return;
+  sel.innerHTML = PAISES_TEL.map(function(c){
+    return '<option value="'+c[0]+'">'+c[1]+'</option>';
+  }).join("");
+}
+
+/* Junta codigo y numero en un solo valor de digitos, como lo quiere wa.me. */
+function armarTel(idCod, idTel){
+  var cod = document.getElementById(idCod).value;
+  var num = String(document.getElementById(idTel).value||"").replace(/[^0-9]/g,"");
+  if(!num) return "";
+  /* Si ya viene con el codigo pegado, no se duplica. */
+  if(num.indexOf(cod) === 0 && num.length > cod.length + 6) return num;
+  return cod + num;
+}
+
+/* Separa un numero guardado para poder editarlo. */
+function repartirTel(valor, idCod, idTel){
+  var t = String(valor||"").replace(/[^0-9]/g,"");
+  var cod = "51", resto = t;
+  for(var i=0;i<PAISES_TEL.length;i++){
+    var c = PAISES_TEL[i][0];
+    if(t.indexOf(c) === 0 && t.length > c.length + 6){ cod = c; resto = t.slice(c.length); break; }
+  }
+  document.getElementById(idCod).value = cod;
+  document.getElementById(idTel).value = resto;
+}
+
+function telValido(t){ var d=String(t||"").replace(/[^0-9]/g,""); return d.length >= 9 && d.length <= 15; }
+
+llenarCodigos("setup-cod");
+llenarCodigos("set-cod");
+
 // ===== SETUP =====
 document.getElementById("setup-btn").addEventListener("click", async function(){
   var nombre = document.getElementById("setup-nombre").value.trim();
-  var tel = document.getElementById("setup-tel").value.trim();
+  var tel = armarTel("setup-cod", "setup-tel");
   var rubro = document.getElementById("setup-rubro").value;
   if(!nombre) return showError("setup-error", "Pon el nombre de tu negocio");
+  if(!tel) return showError("setup-error", "Pon tu WhatsApp: es por donde te escribo todo lo de la app");
+  if(!telValido(tel)) return showError("setup-error", "Ese número no parece completo. Escríbelo sin el 0 ni el código de país, que ya va al lado");
   this.disabled = true;
   var user = (await sb.auth.getUser()).data.user;
   var res = await sb.from("salones").insert({owner_id: user.id, nombre: nombre, telefono: tel, rubro: rubro}).select().single();
@@ -793,8 +851,19 @@ window.cobrarA=function(id){
            : "La mensualidad vence "+(d===0?"hoy":"en "+d+" días")+".")+
     (n.plan? " Son "+n.plan+"." : "")+"\n\n¿Te va bien que la renovemos esta semana?";
   var tel=String(n.telefono||"").replace(/[^0-9]/g,"");
-  if(tel) window.open("https://wa.me/"+tel+"?text="+encodeURIComponent(msg),"_blank");
-  else alert("Este negocio no tiene teléfono guardado.\n\n"+msg);
+  document.getElementById("sheet-name").textContent = n.nombre;
+  document.getElementById("sheet-msg").textContent = msg;
+  var env = document.getElementById("sheet-send");
+  var pie = document.getElementById("sheet-fine");
+  if(tel){
+    env.href = "https://wa.me/"+tel+"?text="+encodeURIComponent(msg);
+    env.style.display = "";
+    pie.textContent = "Se abre WhatsApp con +"+tel+" y el mensaje ya escrito.";
+  }else{
+    env.style.display = "none";
+    pie.textContent = "Este negocio se registró antes de que el WhatsApp fuera obligatorio. Entra a sus datos y añádelo en Ajustes.";
+  }
+  document.getElementById("sheet-bg").classList.add("on");
 };
 
 async function cargarPanelAdmin(){
@@ -828,7 +897,9 @@ async function cargarPanelAdmin(){
         '<div class="svc">'+r.label+(sa.plan? " · "+esc(sa.plan):"")+'</div></div>'+
         '<span class="pillc '+e.k+'">'+e.t+'</span></div>'+
         '<div class="vence '+e.cls+'">'+e.txt+'</div>'+
-        '<div class="meta"><span>Tel: '+(sa.telefono||"sin tel")+'</span></div>'+
+        '<div class="meta"><span>'+(sa.telefono
+          ? 'WhatsApp +'+esc(String(sa.telefono).replace(/[^0-9]/g,""))
+          : '<b style="color:var(--bad,#C0392B)">Sin WhatsApp</b>')+'</span></div>'+
         '<div class="acciones">'+
           '<button class="abrir">Ver sus clientas</button>'+
           '<button class="cobrar">Cobrar</button>'+
@@ -1126,6 +1197,8 @@ document.getElementById("add-save").addEventListener("click",async function(){
 // ===== SHEET =====
 var sheetActual=null;
 function abrirSheet(c){
+  document.getElementById("sheet-send").style.display = "";
+  document.getElementById("sheet-fine").textContent = "Se abre WhatsApp con el mensaje ya escrito.";
   sheetActual=c;
   document.getElementById("sheet-name").textContent=c.n.split(" ")[0];
   var msg=mensaje(c);
@@ -1149,7 +1222,7 @@ function aplicarNegocio(){
 window.abrirAjustes = function(){
   if(!SALON) return;
   document.getElementById("set-nombre").value = SALON.nombre || "";
-  document.getElementById("set-tel").value = SALON.telefono || "";
+  repartirTel(SALON.telefono, "set-cod", "set-tel");
   document.getElementById("set-rubro").value = SALON.rubro || "salon";
   var e = document.getElementById("set-error"); e.textContent = ""; e.style.display = "none";
   document.getElementById("modal-negocio").classList.add("on");
@@ -1174,9 +1247,11 @@ window.abrirAjustes = function(){
   var g = document.getElementById("set-save");
   if(g) g.addEventListener("click", async function(){
     var nombre = document.getElementById("set-nombre").value.trim();
-    var tel    = document.getElementById("set-tel").value.trim();
+    var tel    = armarTel("set-cod", "set-tel");
     var rubro  = document.getElementById("set-rubro").value;
     if(!nombre) return showError("set-error","Pon el nombre del negocio");
+    if(!tel) return showError("set-error","Pon el WhatsApp del negocio");
+    if(!telValido(tel)) return showError("set-error","Ese número no parece completo");
     if(DEMO){
       SALON.nombre = nombre; SALON.telefono = tel; SALON.rubro = rubro;
       aplicarNegocio(); return;
