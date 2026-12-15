@@ -1196,7 +1196,7 @@ window.abrirAjustes = function(){
   var sel = document.getElementById("demo-rubro");
   if(sel){
     sel.innerHTML = Object.keys(RUBROS).map(function(k){
-      return '<option value="'+k+'"'+(k==="spa"?" selected":"")+'>'+RUBROS[k].label+'</option>';
+      return '<option value="'+k+'"'+(k==="nails"?" selected":"")+'>'+RUBROS[k].label+'</option>';
     }).join("");
   }
   var a = document.getElementById("ver-demo");
