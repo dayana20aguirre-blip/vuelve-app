@@ -348,7 +348,13 @@ input,select{font:inherit}
   <div class="modal">
     <h3>Nuevo cliente</h3>
     <div class="field"><label>Nombre completo</label><input type="text" id="add-nombre"></div>
-    <div class="field"><label>Teléfono</label><input type="tel" id="add-tel"></div>
+    <div class="field"><label>WhatsApp</label>
+      <div class="tel-fila">
+        <select id="add-cod"></select>
+        <input type="tel" id="add-tel" placeholder="999 999 999" inputmode="tel">
+      </div>
+      <p class="fine">Sin número no se le puede escribir, que es para lo que sirve la app.</p>
+    </div>
     <div class="field"><label>Servicio principal</label><input type="text" id="add-servicio" placeholder="Ej: Corte, Consulta, Sesión..."></div>
     <div class="field"><label>Categoría</label>
       <select id="add-grupo"></select>
@@ -650,6 +656,7 @@ function repartirTel(valor, idCod, idTel){
 function telValido(t){ var d=String(t||"").replace(/[^0-9]/g,""); return d.length >= 9 && d.length <= 15; }
 
 llenarCodigos("setup-cod");
+llenarCodigos("add-cod");
 llenarCodigos("set-cod");
 
 // ===== SETUP =====
@@ -712,6 +719,15 @@ function cargarCategorias(){
       o.value = cat; o.textContent = cat;
       sel.appendChild(o);
     });
+  }
+  /* El pais de la clienta arranca en el mismo del negocio. */
+  var cod = document.getElementById("add-cod");
+  if(cod && SALON && SALON.telefono){
+    var t = String(SALON.telefono).replace(/[^0-9]/g,"");
+    for(var i=0;i<PAISES_TEL.length;i++){
+      var c = PAISES_TEL[i][0];
+      if(t.indexOf(c)===0 && t.length > c.length+6){ cod.value = c; break; }
+    }
   }
   document.getElementById("add-ciclo").value = r.ciclo || 21;
   document.getElementById("add-ticket").value = r.ticket || 50;
@@ -783,12 +799,12 @@ window.verDemo = function(){
 
   DEMO = true;
   esAdmin = false;
-  SALON = {id:"demo", nombre:NEGOCIOS_DEMO[rubro] || "Mi negocio", rubro:rubro, telefono:"999888777"};
+  SALON = {id:"demo", nombre:NEGOCIOS_DEMO[rubro] || "Mi negocio", rubro:rubro, telefono:"51999888777"};
   escritasHoy = {};
   DATA = PERFILES_DEMO.map(function(p, i){
     var cat = cats[i % cats.length];
     return {
-      id:"demo-"+i, n:NOMBRES_DEMO[i], tel:"9"+(10000000+i*111111),
+      id:"demo-"+i, n:NOMBRES_DEMO[i], tel:"51"+(900000000+i*11111111),
       s:cat, g:cat, ciclo:r.ciclo,
       dias:Math.max(p.d(r.ciclo), 0),
       t:Math.round(r.ticket * p.t), escrita:false
@@ -1158,10 +1174,13 @@ document.getElementById("modal-add").addEventListener("click",function(ev){
 document.getElementById("add-save").addEventListener("click",async function(){
   var nombre=document.getElementById("add-nombre").value.trim();
   if(!nombre) return showError("add-error","Pon el nombre del cliente");
+  var telCli = armarTel("add-cod","add-tel");
+  if(!telCli) return showError("add-error","Pon su WhatsApp: sin número no le puedes escribir");
+  if(!telValido(telCli)) return showError("add-error","Ese número no parece completo");
   if(DEMO){
     DATA.push({
       id:"d"+Date.now(), n:nombre,
-      tel:document.getElementById("add-tel").value.trim(),
+      tel:telCli,
       s:document.getElementById("add-servicio").value.trim()||"Sin servicio",
       g:document.getElementById("add-grupo").value,
       ciclo:parseInt(document.getElementById("add-ciclo").value)||21,
@@ -1178,7 +1197,7 @@ document.getElementById("add-save").addEventListener("click",async function(){
   var res=await sb.from("clientas").insert({
     salon_id:SALON.id,
     nombre:nombre,
-    telefono:document.getElementById("add-tel").value.trim(),
+    telefono:telCli,
     servicio:document.getElementById("add-servicio").value.trim(),
     grupo:document.getElementById("add-grupo").value,
     ciclo_dias:parseInt(document.getElementById("add-ciclo").value)||21,
@@ -1203,9 +1222,15 @@ function abrirSheet(c){
   document.getElementById("sheet-name").textContent=c.n.split(" ")[0];
   var msg=mensaje(c);
   document.getElementById("sheet-msg").textContent=msg;
+  /* Antes, si la clienta no tenia numero, el enlace caia al telefono del
+     propio negocio: el recordatorio se lo mandaba a si mismo. */
   var tel=(c.tel||"").replace(/[^0-9]/g,"");
-  if(!tel && SALON.telefono) tel=SALON.telefono.replace(/[^0-9]/g,"");
-  document.getElementById("sheet-send").href="https://wa.me/"+tel+"?text="+encodeURIComponent(msg);
+  if(tel){
+    document.getElementById("sheet-send").href="https://wa.me/"+tel+"?text="+encodeURIComponent(msg);
+  }else{
+    document.getElementById("sheet-send").style.display="none";
+    document.getElementById("sheet-fine").textContent="Esta clienta no tiene WhatsApp guardado. Abrela y agregaselo para poder escribirle.";
+  }
   document.getElementById("sheet-bg").classList.add("on");
 }
 /* ── ajustes del negocio ───────────────────────────────
