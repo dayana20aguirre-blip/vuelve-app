@@ -241,6 +241,7 @@ input,select{font:inherit}
       <div class="field"><label>Tipo de negocio</label>
         <select id="setup-rubro">
           <option value="salon">Salón de belleza</option>
+          <option value="nails">Spa de uñas / Nail bar</option>
           <option value="barberia">Barbería</option>
           <option value="gym">Entrenamiento y clases</option>
           <option value="dentista">Dentista / Odontología</option>
@@ -382,6 +383,13 @@ var RUBROS = {
     mensajes: {"Uñas":"ya te toca retoque de uñas","Pestañas":"tus pestañas ya piden retoque","Cejas":"ya toca retocar tus cejas","Color":"ya se te debe estar viendo la raíz","Cabello":"ya toca renovar tu tratamiento","Pedicure":"ya toca tu pedicure","Facial":"ya toca tu limpieza facial","Depilación":"ya toca tu depilación"},
     ciclo: 21, ticket: 70,
     color: {accent:"#B4306A",ink:"#8E2453",soft:"#FBEDF3",dark:"#E86FA0",darkInk:"#F09BBE",darkSoft:"#3A1F2C",fab:"rgba(180,48,106,.4)"}
+  },
+  nails: {
+    label: "Spa de uñas / Nail bar",
+    categorias: ["Semipermanente","Acrílicas","Manicure","Pedicure","Baño de acrílico","Retiro","Nail art","Spa de pies","Otro"],
+    mensajes: {"Semipermanente":"ya toca retocar tu esmaltado","Acrílicas":"ya toca el relleno de tus acrílicas","Manicure":"ya toca tu manicure","Pedicure":"ya toca tu pedicure","Baño de acrílico":"ya toca retocar tu baño de acrílico","Retiro":"ya toca retirar el material","Nail art":"ya toca renovar tu diseño","Spa de pies":"ya toca tu spa de pies"},
+    ciclo: 21, ticket: 60,
+    color: {accent:"#D14D5F",ink:"#A63546",soft:"#FDECEE",dark:"#F08090",darkInk:"#F7A8B4",darkSoft:"#3B1C21",fab:"rgba(209,77,95,.4)"}
   },
   barberia: {
     label: "Barbería",
@@ -606,7 +614,7 @@ async function iniciarApp(){
 var NOMBRES_DEMO = ["Rosa Quispe","Andrés Gaitán","Milagros Chávez","Diego Salazar",
                     "Jazmín Huamán","Carlos Mendoza","Patricia Ríos","Luis Vargas"];
 var NEGOCIOS_DEMO = {
-  salon:"Salón Aura", barberia:"Barbería El Norte", gym:"Gimnasio Power",
+  salon:"Salón Aura", nails:"Nail Spa Bella", barberia:"Barbería El Norte", gym:"Gimnasio Power",
   dentista:"Clínica Dental Sonrisa", veterinaria:"Veterinaria Patitas",
   fisioterapia:"Centro de Fisioterapia Mover", spa:"Spa Agua Viva",
   depilacion:"Láser Studio", podologia:"Podología Paso Firme",
