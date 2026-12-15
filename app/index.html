@@ -290,6 +290,7 @@ input,select{font:inherit}
       <div class="salon-name" id="app-salon"></div>
     </div>
     <button class="logout-btn" id="back-admin" style="display:none">← Panel</button>
+    <button class="logout-btn" id="ajustes-btn" type="button">Ajustes</button>
     <button class="logout-btn" id="logout-btn">Salir</button>
   </div>
   <div id="demo-aviso" style="display:none">DEMOSTRACIÓN · puedes tocar todo, no se guarda nada</div>
@@ -350,6 +351,22 @@ input,select{font:inherit}
     <div class="error-msg" id="add-error"></div>
     <button class="btn" id="add-save" type="button">Guardar cliente</button>
     <button class="btn ghost" id="add-cancel" type="button">Cancelar</button>
+  </div>
+</div>
+
+<!-- ===== MODAL: AJUSTES DEL NEGOCIO ===== -->
+<div class="modal-bg" id="modal-negocio">
+  <div class="modal">
+    <h3>Ajustes del negocio</h3>
+    <div class="field"><label>Nombre del negocio</label><input type="text" id="set-nombre"></div>
+    <div class="field"><label>Teléfono (WhatsApp)</label><input type="tel" id="set-tel" placeholder="+51 999 999 999"></div>
+    <div class="field"><label>Tipo de negocio</label>
+      <select id="set-rubro"></select>
+      <p class="fine">Cambia los servicios que puedes elegir, los mensajes y los colores. Los clientes que ya tienes conservan su servicio tal como lo escribiste.</p>
+    </div>
+    <div class="error-msg" id="set-error"></div>
+    <button class="btn" id="set-save" type="button">Guardar cambios</button>
+    <button class="btn ghost" id="set-cancel" type="button">Cancelar</button>
   </div>
 </div>
 
@@ -1051,6 +1068,62 @@ function abrirSheet(c){
   document.getElementById("sheet-send").href="https://wa.me/"+tel+"?text="+encodeURIComponent(msg);
   document.getElementById("sheet-bg").classList.add("on");
 }
+/* ── ajustes del negocio ───────────────────────────────
+   El rubro se elegia al registrarse y no habia forma de corregirlo:
+   quien se equivocaba quedaba con los servicios de otro oficio. */
+function aplicarNegocio(){
+  document.getElementById("modal-negocio").classList.remove("on");
+  document.getElementById("app-salon").textContent = SALON.nombre;
+  aplicarColores();
+  cargarCategorias();
+  renderAll();
+}
+
+window.abrirAjustes = function(){
+  if(!SALON) return;
+  document.getElementById("set-nombre").value = SALON.nombre || "";
+  document.getElementById("set-tel").value = SALON.telefono || "";
+  document.getElementById("set-rubro").value = SALON.rubro || "salon";
+  var e = document.getElementById("set-error"); e.textContent = ""; e.style.display = "none";
+  document.getElementById("modal-negocio").classList.add("on");
+};
+
+(function(){
+  var sel = document.getElementById("set-rubro");
+  if(sel){
+    sel.innerHTML = Object.keys(RUBROS).map(function(k){
+      return '<option value="'+k+'">'+RUBROS[k].label+'</option>';
+    }).join("");
+  }
+  var b = document.getElementById("ajustes-btn");
+  if(b) b.addEventListener("click", abrirAjustes);
+  var c = document.getElementById("set-cancel");
+  if(c) c.addEventListener("click", function(){
+    document.getElementById("modal-negocio").classList.remove("on");
+  });
+  var bg = document.getElementById("modal-negocio");
+  if(bg) bg.addEventListener("click", function(ev){ if(ev.target===this) this.classList.remove("on"); });
+
+  var g = document.getElementById("set-save");
+  if(g) g.addEventListener("click", async function(){
+    var nombre = document.getElementById("set-nombre").value.trim();
+    var tel    = document.getElementById("set-tel").value.trim();
+    var rubro  = document.getElementById("set-rubro").value;
+    if(!nombre) return showError("set-error","Pon el nombre del negocio");
+    if(DEMO){
+      SALON.nombre = nombre; SALON.telefono = tel; SALON.rubro = rubro;
+      aplicarNegocio(); return;
+    }
+    this.disabled = true;
+    var res = await sb.from("salones")
+      .update({nombre:nombre, telefono:tel, rubro:rubro}).eq("id", SALON.id).select().single();
+    this.disabled = false;
+    if(res.error) return showError("set-error", res.error.message);
+    SALON = res.data;
+    aplicarNegocio();
+  });
+})();
+
 /* ── enganches de la demostracion ─────────────────── */
 (function(){
   var sel = document.getElementById("demo-rubro");
