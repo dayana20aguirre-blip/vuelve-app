@@ -85,6 +85,7 @@ input,select{font:inherit}
 .btn.sm{padding:9px 12px;font-size:13.5px;border-radius:10px;margin-top:0}
 .btn.danger{background:#dc3545}
 .auth-toggle{text-align:center;margin-top:16px;font-size:14px;color:var(--muted)}
+#demo-rubro{font:inherit;font-size:12.5px;color:inherit;background:var(--soft,#f0f0f0);border:1px solid rgba(128,128,128,.35);border-radius:7px;padding:3px 6px;margin:0 3px;max-width:190px}
 .auth-toggle a{color:var(--accent);font-weight:600;cursor:pointer;text-decoration:none}
 .error-msg{background:#fce4ec;color:#b71c1c;padding:10px;border-radius:8px;font-size:13px;margin-top:12px;display:none}
 .success-msg{background:var(--ok-soft);color:var(--ok);padding:10px;border-radius:8px;font-size:13px;margin-top:12px;display:none}
@@ -98,6 +99,7 @@ input,select{font:inherit}
 .topbar .mark{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:22px;letter-spacing:-.03em}
 .topbar .mark i{font-style:normal;color:var(--accent)}
 .topbar .salon-name{font-size:13px;color:var(--muted)}
+#demo-aviso{background:var(--soft);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.07em;text-align:center;padding:7px 14px;border-bottom:1px solid rgba(128,128,128,.2)}
 .logout-btn{font-size:12px;color:var(--muted);text-decoration:underline;cursor:pointer}
 
 .appbar{padding:14px 20px 10px;flex:none}
@@ -210,6 +212,10 @@ input,select{font:inherit}
         <div class="error-msg" id="login-error"></div>
         <button class="btn" id="login-btn" type="button">Entrar</button>
         <div class="auth-toggle">No tienes cuenta? <a id="show-register">Registrate</a></div>
+        <div class="auth-toggle" style="margin-top:9px">Solo quieres verla?
+          <select id="demo-rubro" aria-label="Rubro de la demostracion"></select>
+          <a id="ver-demo">Ver demostracion</a>
+        </div>
       </div>
 
       <div id="auth-register" style="display:none">
@@ -285,6 +291,7 @@ input,select{font:inherit}
     <button class="logout-btn" id="back-admin" style="display:none">← Panel</button>
     <button class="logout-btn" id="logout-btn">Salir</button>
   </div>
+  <div id="demo-aviso" style="display:none">DEMOSTRACION · puedes tocar todo, no se guarda nada</div>
 
   <div class="appbar">
     <h2 id="app-title">Hoy</h2>
@@ -459,6 +466,7 @@ var ADMIN_EMAIL = "dayana20aguirre@gmail.com";
 var esAdmin = false;
 
 var SALON = null;
+var DEMO = false;
 var DATA = [];
 var tab = "hoy";
 var filtro = "todas";
@@ -592,9 +600,65 @@ async function iniciarApp(){
   entrarNegocio(res.data[0]);
 }
 
+/* ── demostracion ───────────────────────────────────────
+   Arma un negocio de mentira con el vocabulario del rubro que se elija,
+   para poder ensenar la app sin crear cuenta ni tocar la base de datos. */
+var NOMBRES_DEMO = ["Rosa Quispe","Andres Gaitan","Milagros Chavez","Diego Salazar",
+                    "Jazmin Huaman","Carlos Mendoza","Patricia Rios","Luis Vargas"];
+var NEGOCIOS_DEMO = {
+  salon:"Salon Aura", barberia:"Barberia El Norte", gym:"Gimnasio Power",
+  dentista:"Clinica Dental Sonrisa", veterinaria:"Veterinaria Patitas",
+  fisioterapia:"Centro de Fisioterapia Mover", spa:"Spa Agua Viva",
+  depilacion:"Laser Studio", podologia:"Podologia Paso Firme",
+  nutricion:"Nutricion Equilibrio", estetica:"Estetica Renova", otro:"Mi negocio"
+};
+/* Cada cliente se coloca respecto al ciclo del rubro, para que al abrir
+   se vean los cuatro estados: perdida, vencida, por vencer y al dia. */
+var PERFILES_DEMO = [
+  {d:function(c){return c+50;}, t:1.4},
+  {d:function(c){return c+12;}, t:1.0},
+  {d:function(c){return c+4;},  t:1.8},
+  {d:function(c){return c-2;},  t:0.9},
+  {d:function(c){return c-1;},  t:1.2},
+  {d:function(c){return Math.round(c*0.5);}, t:1.0},
+  {d:function(c){return Math.round(c*0.3);}, t:0.7},
+  {d:function(c){return Math.round(c*0.6);}, t:1.5}
+];
+
+window.verDemo = function(){
+  var sel = document.getElementById("demo-rubro");
+  var rubro = (sel && sel.value) || "spa";
+  var r = RUBROS[rubro] || RUBROS.salon;
+  var cats = r.categorias.filter(function(x){ return x !== "Otro"; });
+
+  DEMO = true;
+  esAdmin = false;
+  SALON = {id:"demo", nombre:NEGOCIOS_DEMO[rubro] || "Mi negocio", rubro:rubro, telefono:"999888777"};
+  escritasHoy = {};
+  DATA = PERFILES_DEMO.map(function(p, i){
+    var cat = cats[i % cats.length];
+    return {
+      id:"demo-"+i, n:NOMBRES_DEMO[i], tel:"9"+(10000000+i*111111),
+      s:cat, g:cat, ciclo:r.ciclo,
+      dias:Math.max(p.d(r.ciclo), 0),
+      t:Math.round(r.ticket * p.t), escrita:false
+    };
+  });
+
+  document.getElementById("app-salon").textContent = SALON.nombre;
+  document.getElementById("back-admin").style.display = "none";
+  document.getElementById("demo-aviso").style.display = "block";
+  show("scr-app");
+  aplicarColores();
+  cargarCategorias();
+  renderAll();
+};
+
 function entrarNegocio(salon){
   SALON = salon;
+  DEMO = false;
   document.getElementById("app-salon").textContent = SALON.nombre;
+  document.getElementById("demo-aviso").style.display = "none";
   document.getElementById("back-admin").style.display = esAdmin ? "inline" : "none";
   show("scr-app");
   aplicarColores();
@@ -697,6 +761,7 @@ document.getElementById("admin-logout").addEventListener("click", async function
 });
 
 async function cargarClientas(){
+  if(DEMO){ renderAll(); return; }   /* en demostracion los datos viven solo en memoria */
   var res = await sb.from("clientas").select("*").eq("salon_id", SALON.id);
   if(res.error){ console.error(res.error); return; }
   DATA = res.data.map(function(c){
@@ -825,6 +890,7 @@ function renderClientas(){
     var reg = card.querySelector("[data-reg]");
     if(reg) reg.addEventListener("click", async function(){
       var hoy = new Date().toISOString().slice(0,10);
+      if(DEMO){ c.dias=0; c.escrita=false; abierta=null; renderAll(); return; }
       await sb.from("clientas").update({ultima_visita:hoy}).eq("id",c.id);
       await sb.from("visitas").insert({salon_id:SALON.id,clienta_id:c.id,fecha:hoy,servicio:c.s,monto:c.t});
       abierta=null;
@@ -833,6 +899,7 @@ function renderClientas(){
     var del = card.querySelector("[data-del]");
     if(del) del.addEventListener("click", async function(){
       if(!confirm("Eliminar a "+c.n+"?")) return;
+      if(DEMO){ DATA = DATA.filter(function(x){ return x.id!==c.id; }); abierta=null; renderAll(); return; }
       await sb.from("clientas").delete().eq("id",c.id);
       abierta=null;
       cargarClientas();
@@ -926,6 +993,22 @@ document.getElementById("modal-add").addEventListener("click",function(ev){
 document.getElementById("add-save").addEventListener("click",async function(){
   var nombre=document.getElementById("add-nombre").value.trim();
   if(!nombre) return showError("add-error","Pon el nombre del cliente");
+  if(DEMO){
+    DATA.push({
+      id:"d"+Date.now(), n:nombre,
+      tel:document.getElementById("add-tel").value.trim(),
+      s:document.getElementById("add-servicio").value.trim()||"Sin servicio",
+      g:document.getElementById("add-grupo").value,
+      ciclo:parseInt(document.getElementById("add-ciclo").value)||21,
+      dias:0, t:parseFloat(document.getElementById("add-ticket").value)||0, escrita:false
+    });
+    document.getElementById("modal-add").classList.remove("on");
+    document.getElementById("add-nombre").value="";
+    document.getElementById("add-tel").value="";
+    document.getElementById("add-servicio").value="";
+    renderAll();
+    return;
+  }
   this.disabled=true;
   var res=await sb.from("clientas").insert({
     salon_id:SALON.id,
@@ -958,6 +1041,18 @@ function abrirSheet(c){
   document.getElementById("sheet-send").href="https://wa.me/"+tel+"?text="+encodeURIComponent(msg);
   document.getElementById("sheet-bg").classList.add("on");
 }
+/* ── enganches de la demostracion ─────────────────── */
+(function(){
+  var sel = document.getElementById("demo-rubro");
+  if(sel){
+    sel.innerHTML = Object.keys(RUBROS).map(function(k){
+      return '<option value="'+k+'"'+(k==="spa"?" selected":"")+'>'+RUBROS[k].label+'</option>';
+    }).join("");
+  }
+  var a = document.getElementById("ver-demo");
+  if(a) a.addEventListener("click", function(){ verDemo(); });
+})();
+
 document.getElementById("sheet-close").addEventListener("click",function(){
   document.getElementById("sheet-bg").classList.remove("on");
   if(sheetActual){sheetActual.escrita=true;escritasHoy[sheetActual.id]=true;}
