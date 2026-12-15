@@ -242,20 +242,7 @@ input,select{font:inherit}
       <h3 style="margin-top:20px">Configura tu negocio</h3>
       <p>Solo necesitas el nombre y tipo para empezar</p>
       <div class="field"><label>Tipo de negocio</label>
-        <select id="setup-rubro">
-          <option value="salon">Salón de belleza</option>
-          <option value="nails">Spa de uñas / Nail bar</option>
-          <option value="barberia">Barbería</option>
-          <option value="gym">Entrenamiento y clases</option>
-          <option value="dentista">Dentista / Odontología</option>
-          <option value="veterinaria">Veterinaria</option>
-          <option value="fisioterapia">Fisioterapia / Rehabilitación</option>
-          <option value="depilacion">Depilación láser</option>
-          <option value="podologia">Podología</option>
-          <option value="nutricion">Nutrición</option>
-          <option value="estetica">Medicina estética</option>
-          <option value="otro">Otro</option>
-        </select>
+        <select id="setup-rubro"></select>
       </div>
       <div class="field"><label>Nombre del negocio</label><input type="text" id="setup-nombre" placeholder="Ej: Salón Aura, Gym Power..."></div>
       <div class="field"><label>WhatsApp del negocio</label>
@@ -413,15 +400,8 @@ var SUPABASE_KEY = "sb_publishable_4062t_iB1h0Vle6LUXgb8Q_bhoeGxcq";
 var sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 var RUBROS = {
-  salon: {
-    label: "Salón de belleza",
-    categorias: ["Uñas","Pestañas","Cejas","Color","Cabello","Facial","Pedicure","Depilación","Otro"],
-    mensajes: {"Uñas":"ya te toca retoque de uñas","Pestañas":"tus pestañas ya piden retoque","Cejas":"ya toca retocar tus cejas","Color":"ya se te debe estar viendo la raíz","Cabello":"ya toca renovar tu tratamiento","Pedicure":"ya toca tu pedicure","Facial":"ya toca tu limpieza facial","Depilación":"ya toca tu depilación"},
-    ciclo: 21, ticket: 70,
-    color: {accent:"#B4306A",ink:"#8E2453",soft:"#FBEDF3",dark:"#E86FA0",darkInk:"#F09BBE",darkSoft:"#3A1F2C",fab:"rgba(180,48,106,.4)"}
-  },
   nails: {
-    label: "Spa de uñas / Nail bar",
+    label: "Spa de uñas / Salón de belleza",
     /* Catálogo heredado de Majho Salón: [servicio, cada cuántos días vuelve, precio]. */
     grupos: [
       ["Uñas", [
@@ -655,6 +635,15 @@ function repartirTel(valor, idCod, idTel){
 
 function telValido(t){ var d=String(t||"").replace(/[^0-9]/g,""); return d.length >= 9 && d.length <= 15; }
 
+/* Los tres selectores de rubro se llenan de RUBROS, para que no se
+   desincronicen al agregar o quitar un oficio. */
+(function(){
+  var sel = document.getElementById("setup-rubro");
+  if(sel) sel.innerHTML = Object.keys(RUBROS).map(function(k){
+    return '<option value="'+k+'">'+RUBROS[k].label+'</option>';
+  }).join("");
+})();
+
 llenarCodigos("setup-cod");
 llenarCodigos("add-cod");
 llenarCodigos("set-cod");
@@ -675,7 +664,7 @@ document.getElementById("setup-btn").addEventListener("click", async function(){
   entrarNegocio(res.data);
 });
 
-function rubroActual(){ return RUBROS[(SALON && SALON.rubro) || "salon"] || RUBROS.salon; }
+function rubroActual(){ return RUBROS[(SALON && SALON.rubro) || "nails"] || RUBROS.nails; }
 
 function aplicarColores(){
   var r = rubroActual();
@@ -772,7 +761,7 @@ async function iniciarApp(){
 var NOMBRES_DEMO = ["Rosa Quispe","Andrés Gaitán","Milagros Chávez","Diego Salazar",
                     "Jazmín Huamán","Carlos Mendoza","Patricia Ríos","Luis Vargas"];
 var NEGOCIOS_DEMO = {
-  salon:"Salón Aura", nails:"Nail Spa Bella", barberia:"Barbería El Norte", gym:"Gimnasio Power",
+  nails:"Nail Spa Bella", barberia:"Barbería El Norte", gym:"Gimnasio Power",
   dentista:"Clínica Dental Sonrisa", veterinaria:"Veterinaria Patitas",
   fisioterapia:"Centro de Fisioterapia Mover",
   depilacion:"Láser Studio", podologia:"Podología Paso Firme",
@@ -794,7 +783,7 @@ var PERFILES_DEMO = [
 window.verDemo = function(){
   var sel = document.getElementById("demo-rubro");
   var rubro = (sel && sel.value) || "spa";
-  var r = RUBROS[rubro] || RUBROS.salon;
+  var r = RUBROS[rubro] || RUBROS.nails;
   var cats = r.categorias.filter(function(x){ return x !== "Otro"; });
 
   DEMO = true;
@@ -1248,7 +1237,7 @@ window.abrirAjustes = function(){
   if(!SALON) return;
   document.getElementById("set-nombre").value = SALON.nombre || "";
   repartirTel(SALON.telefono, "set-cod", "set-tel");
-  document.getElementById("set-rubro").value = SALON.rubro || "salon";
+  document.getElementById("set-rubro").value = SALON.rubro || "nails";
   var e = document.getElementById("set-error"); e.textContent = ""; e.style.display = "none";
   document.getElementById("modal-negocio").classList.add("on");
 };
